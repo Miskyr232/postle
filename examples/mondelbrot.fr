@@ -1,0 +1,71 @@
+{
+    n i32 let
+    { "@" ret } n 2 < if
+    { "$" ret } n 4 < if
+    { "#" ret } n 6 < if
+    { "[" ret } n 7 < if
+    { "=" ret } n 10 < if
+    { "+" ret } n 12 < if
+    { "-" ret } n 17 < if
+    { ";" ret } n 20 < if
+    { ":" ret } n 35 < if
+    { "," ret } n 60 < if
+    { "." ret } n 85 < if
+    { " " ret } n 100 < if
+    " " ret
+} palette [i32 -> str] let
+
+{
+    106 w i32 let
+    25 h i32 let
+    200 iters i32 let
+    10.0 scale f32 let
+
+    -0.7451968 0.1018698 offsetY f32 let offsetX f32 let
+
+    0 j i32 let
+    "\e[2J" print
+    {
+        "\e[H" print
+        scale 0.98 * scale !
+        0 y i32 let
+        {
+            0 x i32 let
+            {
+                0.0 zIm f32 let
+                0.0 zRe f32 let
+
+                -2.5 3.5 x f32 to * w f32 to / + scale * offsetX + cRe f32 let
+                -1.5 3.0 y f32 to * h f32 to / + scale * offsetY + cIm f32 let
+
+                0 i i32 let
+                {
+                    zRe zRe * zIm zIm * - cRe + zReTmp f32 let
+                    zRe zIm * 2 * cIm +             zImTmp f32 let
+                    zReTmp zRe !
+                    zImTmp zIm !
+
+                }
+                {
+                    i 1 + i !
+                    i iters < zRe zRe * zIm zIm * + 4.0 <= and
+                } while
+                i palette print
+            }
+            {
+                x 1 + x !
+                x w <
+            } while
+            "" println
+        }
+        {
+            y h <
+            y 1 + y !
+        } while
+        16 sleep
+    }
+    {
+        j 1 + j !
+        j 100000 <
+    } while
+} main [] let
