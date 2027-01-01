@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(forge-c LANGUAGES C)
+project(postle LANGUAGES C)
 
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -31,3 +31,4 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
         -Wpedantic
     )
 endif()
+install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION bin)

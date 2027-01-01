@@ -1,5 +1,5 @@
-#include <stddef.h>
 #define _POSIX_C_SOURCE 200809L
+#include <stddef.h>
 #include "compiler.h"
 #include "block-parser.h"
 #include "code-output.h"
@@ -587,7 +587,8 @@ static void body_compiler_free(BodyCompiler* com) {
     shfree(com->varibles);
 }
 
-void compile_file(const char* srcPath, const char* outputPath) {
+void compile_file(const char* srcPath, const char* outBin) {
+    char* outC = strf("%s.c", outBin);
     size_t len;
     char* data = read_file(srcPath, &len);
     if (!data) {
@@ -605,9 +606,13 @@ void compile_file(const char* srcPath, const char* outputPath) {
 
     compile_blocks(pr.blocks, pr.funcs, &output);
 
-    code_out_write(&output, outputPath);
+    code_out_write(&output, outC);
 
-    run_cc(outputPath, "out");
+    run_cc(outC, outBin);
+    
+    if (remove(outC) != 0) {
+        perror("Failed to remove temporary C file");
+    }
 
     program_free(&pr);
 
