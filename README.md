@@ -1,7 +1,17 @@
 ### POSTLE
 a simple stack-based programming language. The compiler is written in c and translates postle to c
 
-#### Example
+## Install
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+sudo cmake --install build
+```
+
+This installs `postle` to `/usr/local/bin`.
+
+### Examples
 #### 1.
 ```
 {
